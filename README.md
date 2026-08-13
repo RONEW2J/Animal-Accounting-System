@@ -77,9 +77,9 @@ API документация:
 
 ### Полезные переменные `.env`
 
-- `DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/shop`
-- `DATABASE_URL_SYNC=postgresql+psycopg://user:password@localhost:5432/shop`
-- `JWT_SECRET_KEY=change-me`
+- `DATABASE_URL=postgresql+asyncpg://user:password@localhost:5432/animal-pg`
+- `DATABASE_URL_SYNC=postgresql+psycopg2://user:password@localhost:5432/animal-pg`
+- `JWT_SECRET_KEY=FASLFKASLFASKF`
 - `BACKEND_BASE_URL=http://localhost:8000`
 - `SEED_MOCK_ON_STARTUP=false`
 
