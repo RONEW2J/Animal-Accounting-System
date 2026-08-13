@@ -1,0 +1,43 @@
+services:
+  pg:
+    image: postgres
+    container_name: animal_pg
+    environment:
+      POSTGRES_DB: animal-pg
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      PGDATA: /var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U user -d animal-pg" ]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: animal_backend
+    depends_on:
+      pg:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+    environment:
+      DATABASE_URL: postgresql+asyncpg://user:password@pg:5432/animal-pg
+      DATABASE_URL_SYNC: postgresql+psycopg2://user:password@pg:5432/animal-pg
+      JWT_SECRET_KEY: FASLFKASLFASKF
+      BACKEND_BASE_URL: http://localhost:8000
+      DEFAULT_ADMIN_USERNAME: admin
+      DEFAULT_ADMIN_PASSWORD: admin123
+      DEFAULT_ADMIN_EMAIL: admin@example.com
+      SEED_MOCK_ON_STARTUP: "true"
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:
